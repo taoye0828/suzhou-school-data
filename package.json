@@ -1,0 +1,29 @@
+{
+  "name": "school-data-sync",
+  "version": "1.0.0",
+  "description": "GitHub到Firestore学校数据同步脚本",
+  "main": "sync-script.js",
+  "scripts": {
+    "sync": "node sync-script.js",
+    "test": "node test-sync.js",
+    "validate": "node validate-data.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "firebase",
+    "firestore",
+    "github-actions",
+    "data-sync",
+    "school-data"
+  ],
+  "author": "School Landmark Team",
+  "license": "MIT"
+}

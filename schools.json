@@ -1,0 +1,201 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-12-20T10:00:00Z",
+  "metadata": {
+    "totalSchools": 10,
+    "dataSource": "苏州高中地标应用",
+    "description": "苏州市高中学校信息数据库"
+  },
+  "schools": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440001",
+      "name": "Suzhou High School",
+      "chineseName": "苏州中学",
+      "address": "江苏省苏州市姑苏区十梓街1号",
+      "phone": "0512-6522-1234",
+      "website": "http://www.szzx.com.cn",
+      "description": "苏州中学是江苏省重点中学，创建于1905年，历史悠久，教学质量优秀。学校注重学生全面发展，培养了大批优秀人才。",
+      "features": ["省重点中学", "百年名校", "师资雄厚", "升学率高", "特色课程"],
+      "admissionInfo": "通过中考成绩录取，分数线较高，需要优秀的学业成绩。学校设有实验班、普通班等多种班型。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-high.jpg",
+      "lastYearScoreLine": "650分",
+      "undergraduateAdmissionRate": 0.95,
+      "selfEnrollmentPolicy": "特长生可申请自主招生",
+      "location": {
+        "latitude": 31.2990,
+        "longitude": 120.5853
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440002",
+      "name": "Suzhou Experimental High School",
+      "chineseName": "苏州实验中学",
+      "address": "江苏省苏州市高新区金山路88号",
+      "phone": "0512-6825-6789",
+      "website": "http://www.szsy.com.cn",
+      "description": "苏州实验中学是苏州市重点中学，注重学生全面发展，教学设施先进。学校开设多种特色课程，培养学生的创新能力和实践能力。",
+      "features": ["市重点中学", "实验教学", "设施先进", "特色课程", "创新教育"],
+      "admissionInfo": "通过中考成绩录取，注重学生综合素质评价。学校设有科技创新班、国际班等特色班型。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-experimental.jpg",
+      "lastYearScoreLine": "630分",
+      "undergraduateAdmissionRate": 0.90,
+      "selfEnrollmentPolicy": "科技创新特长生优先",
+      "location": {
+        "latitude": 31.2980,
+        "longitude": 120.5700
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440003",
+      "name": "Suzhou No.1 High School",
+      "chineseName": "苏州市第一中学",
+      "address": "江苏省苏州市姑苏区公园路1号",
+      "phone": "0512-6521-2345",
+      "website": "http://www.sz1z.com.cn",
+      "description": "苏州市第一中学是苏州市重点中学，教学质量稳定，校园环境优美。学校注重传统文化教育，培养学生的文化素养。",
+      "features": ["市重点中学", "环境优美", "教学质量稳定", "师资优秀", "传统文化"],
+      "admissionInfo": "通过中考成绩录取，分数线适中，适合中等偏上学生。学校设有文科班、理科班等。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-no1.jpg",
+      "lastYearScoreLine": "620分",
+      "undergraduateAdmissionRate": 0.85,
+      "selfEnrollmentPolicy": "传统文化特长生优先",
+      "location": {
+        "latitude": 31.3010,
+        "longitude": 120.5900
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440004",
+      "name": "Suzhou No.3 High School",
+      "chineseName": "苏州市第三中学",
+      "address": "江苏省苏州市姑苏区白塔东路1号",
+      "phone": "0512-6523-3456",
+      "website": "http://www.sz3z.com.cn",
+      "description": "苏州市第三中学是苏州市重点中学，注重学生个性化发展。学校开设多种选修课程，满足不同学生的学习需求。",
+      "features": ["市重点中学", "个性化教育", "特色课程", "学生发展", "选修课程"],
+      "admissionInfo": "通过中考成绩录取，提供多种特色班型选择。学校注重学生的兴趣培养和特长发展。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-no3.jpg",
+      "lastYearScoreLine": "610分",
+      "undergraduateAdmissionRate": 0.80,
+      "selfEnrollmentPolicy": "个性化发展特长生优先",
+      "location": {
+        "latitude": 31.2950,
+        "longitude": 120.5800
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440005",
+      "name": "Suzhou No.6 High School",
+      "chineseName": "苏州市第六中学",
+      "address": "江苏省苏州市姑苏区人民路1号",
+      "phone": "0512-6526-4567",
+      "website": "http://www.sz6z.com.cn",
+      "description": "苏州市第六中学是苏州市重点中学，教学质量稳步提升。学校注重学生的品德教育和综合素质培养。",
+      "features": ["市重点中学", "教学质量提升", "师资培养", "课程改革", "品德教育"],
+      "admissionInfo": "通过中考成绩录取，近年来录取分数线有所提高。学校设有重点班和普通班。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-no6.jpg",
+      "lastYearScoreLine": "600分",
+      "undergraduateAdmissionRate": 0.75,
+      "selfEnrollmentPolicy": "品德优秀学生优先",
+      "location": {
+        "latitude": 31.3000,
+        "longitude": 120.6000
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440006",
+      "name": "Suzhou No.10 High School",
+      "chineseName": "苏州市第十中学",
+      "address": "江苏省苏州市姑苏区东环路1号",
+      "phone": "0512-6520-5678",
+      "website": "http://www.sz10z.com.cn",
+      "description": "苏州市第十中学是苏州市重点中学，学校环境优美，教学设施完善。注重学生的艺术教育和体育教育。",
+      "features": ["市重点中学", "环境优美", "设施完善", "艺术教育", "体育教育"],
+      "admissionInfo": "通过中考成绩录取，学校设有艺术特长班和体育特长班，欢迎有特长的学生报考。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-no10.jpg",
+      "lastYearScoreLine": "590分",
+      "undergraduateAdmissionRate": 0.70,
+      "selfEnrollmentPolicy": "艺术体育特长生优先",
+      "location": {
+        "latitude": 31.3020,
+        "longitude": 120.6100
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440007",
+      "name": "Suzhou No.13 High School",
+      "chineseName": "苏州市第十三中学",
+      "address": "江苏省苏州市姑苏区西环路1号",
+      "phone": "0512-6513-6789",
+      "website": "http://www.sz13z.com.cn",
+      "description": "苏州市第十三中学是苏州市重点中学，学校注重学生的科技创新能力培养，开设多种科技类课程。",
+      "features": ["市重点中学", "科技创新", "科技课程", "实验教学", "竞赛培训"],
+      "admissionInfo": "通过中考成绩录取，学校设有科技创新班，欢迎对科技感兴趣的学生报考。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-no13.jpg",
+      "lastYearScoreLine": "580分",
+      "undergraduateAdmissionRate": 0.65,
+      "selfEnrollmentPolicy": "科技创新特长生优先",
+      "location": {
+        "latitude": 31.2980,
+        "longitude": 120.5700
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440008",
+      "name": "Suzhou Industrial Park High School",
+      "chineseName": "苏州工业园区星海实验中学",
+      "address": "江苏省苏州市工业园区星海街1号",
+      "phone": "0512-6288-1234",
+      "website": "http://www.xhsy.com.cn",
+      "description": "苏州工业园区星海实验中学是园区重点中学，学校设施先进，师资力量雄厚。注重国际化教育和双语教学。",
+      "features": ["园区重点", "设施先进", "师资雄厚", "国际化教育", "双语教学"],
+      "admissionInfo": "通过中考成绩录取，学校设有国际班和双语班，注重培养学生的国际视野。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-industrial-park.jpg",
+      "lastYearScoreLine": "640分",
+      "undergraduateAdmissionRate": 0.88,
+      "selfEnrollmentPolicy": "国际化特长生优先",
+      "location": {
+        "latitude": 31.2850,
+        "longitude": 120.7200
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440009",
+      "name": "Suzhou New District High School",
+      "chineseName": "苏州高新区第一中学",
+      "address": "江苏省苏州市高新区科技城1号",
+      "phone": "0512-6688-2345",
+      "website": "http://www.szgx1z.com.cn",
+      "description": "苏州高新区第一中学是高新区重点中学，学校位于科技城，环境优美，设施先进。注重学生的科技创新能力培养。",
+      "features": ["高新区重点", "科技城", "环境优美", "设施先进", "科技创新"],
+      "admissionInfo": "通过中考成绩录取，学校设有科技创新班和实验班，欢迎对科技感兴趣的学生报考。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-new-district.jpg",
+      "lastYearScoreLine": "635分",
+      "undergraduateAdmissionRate": 0.82,
+      "selfEnrollmentPolicy": "科技创新特长生优先",
+      "location": {
+        "latitude": 31.2750,
+        "longitude": 120.6800
+      }
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440010",
+      "name": "Suzhou Xiangcheng High School",
+      "chineseName": "苏州市相城中学",
+      "address": "江苏省苏州市相城区元和街道1号",
+      "phone": "0512-6577-3456",
+      "website": "http://www.szxc.com.cn",
+      "description": "苏州市相城中学是相城区重点中学，学校教学质量稳定，注重学生的全面发展。校园环境优美，设施完善。",
+      "features": ["相城区重点", "教学质量稳定", "全面发展", "环境优美", "设施完善"],
+      "admissionInfo": "通过中考成绩录取，学校设有重点班和普通班，分数线适中。",
+      "imageURL": "https://github.com/username/school-data/raw/main/images/suzhou-xiangcheng.jpg",
+      "lastYearScoreLine": "570分",
+      "undergraduateAdmissionRate": 0.60,
+      "selfEnrollmentPolicy": "全面发展特长生优先",
+      "location": {
+        "latitude": 31.4200,
+        "longitude": 120.6400
+      }
+    }
+  ]
+}

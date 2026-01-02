@@ -1,0 +1,143 @@
+rules_version = '2';
+
+/**
+ * Firebase Firestore 安全规则
+ * 
+ * 为苏州高中地标应用配置的安全规则
+ * 支持免费层优化和数据访问控制
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 学校缓存数据 - 只读访问
+    match /school_cache/{document} {
+      // 允许所有用户读取学校缓存数据
+      allow read: if true;
+      
+      // 只允许服务账户写入（GitHub Actions同步）
+      allow write: if request.auth != null 
+        && request.auth.token.firebase.sign_in_provider == 'custom'
+        && request.auth.token.admin == true;
+    }
+    
+    // 使用统计数据 - 限制访问
+    match /usage_stats/{document} {
+      // 只允许认证用户读取使用统计
+      allow read: if request.auth != null;
+      
+      // 只允许服务账户写入使用统计
+      allow write: if request.auth != null 
+        && request.auth.token.firebase.sign_in_provider == 'custom'
+        && request.auth.token.admin == true;
+    }
+    
+    // 审计日志 - 严格控制
+    match /audit_logs/{document} {
+      // 只允许管理员读取审计日志
+      allow read: if request.auth != null 
+        && request.auth.token.admin == true;
+      
+      // 只允许系统写入审计日志
+      allow write: if request.auth != null 
+        && request.auth.token.firebase.sign_in_provider == 'custom'
+        && request.auth.token.admin == true;
+    }
+    
+    // 用户反馈数据 - 有限写入
+    match /user_feedback/{document} {
+      // 允许所有用户读取公开反馈
+      allow read: if resource.data.isPublic == true;
+      
+      // 允许认证用户创建反馈
+      allow create: if request.auth != null 
+        && request.auth.uid != null
+        && validateFeedbackData(request.resource.data);
+      
+      // 只允许反馈作者或管理员更新
+      allow update: if request.auth != null 
+        && (request.auth.uid == resource.data.userId 
+            || request.auth.token.admin == true)
+        && validateFeedbackData(request.resource.data);
+      
+      // 只允许管理员删除
+      allow delete: if request.auth != null 
+        && request.auth.token.admin == true;
+    }
+    
+    // 系统配置 - 管理员专用
+    match /system_config/{document} {
+      // 只允许管理员访问系统配置
+      allow read, write: if request.auth != null 
+        && request.auth.token.admin == true;
+    }
+    
+    // 错误报告 - 有限访问
+    match /error_reports/{document} {
+      // 允许认证用户创建错误报告
+      allow create: if request.auth != null 
+        && validateErrorReport(request.resource.data);
+      
+      // 只允许管理员读取和管理错误报告
+      allow read, update, delete: if request.auth != null 
+        && request.auth.token.admin == true;
+    }
+    
+    // 默认拒绝所有其他访问
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+/**
+ * 验证反馈数据格式
+ */
+function validateFeedbackData(data) {
+  return data.keys().hasAll(['userId', 'content', 'timestamp', 'isPublic'])
+    && data.userId is string
+    && data.content is string
+    && data.content.size() > 0
+    && data.content.size() <= 1000
+    && data.timestamp is timestamp
+    && data.isPublic is bool;
+}
+
+/**
+ * 验证错误报告数据格式
+ */
+function validateErrorReport(data) {
+  return data.keys().hasAll(['userId', 'errorType', 'errorMessage', 'timestamp'])
+    && data.userId is string
+    && data.errorType is string
+    && data.errorMessage is string
+    && data.errorMessage.size() <= 2000
+    && data.timestamp is timestamp;
+}
+
+/**
+ * 检查是否为有效的学校数据更新
+ */
+function isValidSchoolDataUpdate(data) {
+  return data.keys().hasAll(['version', 'lastUpdated', 'schools', 'metadata'])
+    && data.version is string
+    && data.lastUpdated is timestamp
+    && data.schools is list
+    && data.metadata is map
+    && data.metadata.keys().hasAll(['totalSchools', 'syncTime', 'syncSource']);
+}
+
+/**
+ * 检查数据大小限制（免费层优化）
+ */
+function isWithinSizeLimit(data) {
+  // 估算数据大小，确保不超过合理限制
+  return data.schools.size() <= 100  // 最多100所学校
+    && data.toString().size() <= 1048576;  // 最大1MB
+}
+
+/**
+ * 验证同步来源
+ */
+function isValidSyncSource(source) {
+  return source in ['github-actions', 'manual-sync', 'scheduled-sync'];
+}
